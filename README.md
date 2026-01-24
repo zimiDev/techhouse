@@ -1,2 +1,65 @@
-# techhouse
-Tech House is a console-based Python application that simulates a household appliance store. It includes product browsing, cart management, customer registration, membership-based discounts, order processing, and a secure admin panel for inventory, sales tracking, and statistics.
+🏪 Tech House – Household Appliance Store (Python)
+
+Tech House is a console-based Python application that simulates the operation of a household appliance store.
+The system allows customers to browse products, manage a shopping cart, place orders, and benefit from membership-based discounts, while administrators can manage inventory, customers, and sales statistics.
+
+🚀 Features
+🛒 Customer Side
+
+View products by category
+
+Search products by name
+
+Add, update, and remove items from cart
+
+Place orders with home delivery or store pickup
+
+Customer registration system
+
+Membership levels (Bronze, Silver, Gold, Business)
+
+Automatic discount and loyalty points calculation
+
+View purchase history
+
+Membership information and support section
+
+🛠 Admin Panel
+
+Secure admin login
+
+Add, edit, and delete products
+
+Manage warehouse stock
+
+View all customers
+
+Sales reports and statistics
+
+Low-stock and out-of-stock alerts
+
+Inventory value overview
+
+🧱 Technologies Used
+
+Python 3
+
+Object-Oriented Programming (OOP)
+
+Command Line Interface (CLI)
+
+📁 Project Structure
+tech-house/
+│── main.py        # Main application and menus
+│── database.py    # Data models and business logic
+│── admin.py       # Admin panel functions
+
+▶️ How to Run
+
+Make sure Python 3 is installed, then run:
+
+python main.py
+
+🎯 Purpose
+
+This project is built for educational purposes to practice Python fundamentals, object-oriented programming, and real-world store management logic in a console environment.
