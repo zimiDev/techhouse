@@ -424,4 +424,5 @@ def ombor_holati(db):
     print("\n" + "-" * 70)
     print(f"Umumiy mahsulotlar: {umumiy_miqdor} dona")
     print(f"Ombor qiymati: {umumiy_qiymat:,} so'm")
+
     print("-" * 70)
