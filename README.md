@@ -1,3 +1,13 @@
+# Tech House CLI
+
+> Python terminal application. For the separate browser storefront, see [Tech House Web](https://github.com/zimiDev/tech.house).
+
+## Run locally
+
+```sh
+python main.py
+```
+
 🏪 Tech House – Household Appliance Store (Python)
 
 Tech House is a console-based Python application that simulates the operation of a household appliance store.
