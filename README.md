@@ -81,3 +81,9 @@ python -m unittest -v
 ```
 
 Cart quantities must be positive integers and within current stock. Checkout validates all items before changing inventory, avoiding partial orders when an item becomes unavailable. This remains an in-memory educational simulator; its demo credentials and sample data are not suitable for production.
+
+## Professional upgrade 2.0
+
+Admin menu option 9 adds a tested aggregate report: gross sales before discounts, units sold, inventory value and low-stock alerts. Reports are derived from the in-memory models without exporting customer details.
+
+Architecture: CLI menus → business models → aggregate report. Demo credentials and in-memory data are intentionally not a production authentication or persistence solution.
