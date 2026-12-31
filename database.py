@@ -72,6 +72,8 @@ class Savat:
 
     def qush(self, tex, son=1):
         """Mahsulotni savatga qo'shish"""
+        if type(son) is not int or son <= 0:
+            return False, "Miqdor musbat butun son bo’lishi kerak!"
         if tex.miqdor < son:
             return False, f"Omborda faqat {tex.miqdor} ta mavjud!"
 
@@ -102,6 +104,8 @@ class Savat:
         return False
 
     def son_uzgart(self, tex_id, son):
+        if type(son) is not int or son <= 0:
+            return False, "Miqdor musbat butun son bo’lishi kerak!"
         for item in self.mah:
             if item.tex.id == tex_id:
                 if item.tex.miqdor < son:
@@ -217,6 +221,8 @@ class Malumot:
 
     def sot_qil(self, tex_id, mij_id, son, san):
         """Texnika sotish"""
+        if type(son) is not int or son <= 0:
+            return False, "Miqdor musbat butun son bo’lishi kerak!"
         tex = self.tex_id_topish(tex_id)
         mij = self.mij_top(mij_id)
 
@@ -238,6 +244,19 @@ class Malumot:
         mij.ball_qoshish(s.jami)
 
         return True, "Muvaffaqiyatli sotildi!"
+
+    def savat_sot(self, mij_id, san):
+        """Validate the complete cart before changing stock or sales."""
+        if not self.mij_top(mij_id) or not self.sav.kur():
+            return False, "Mijoz yoki savat topilmadi!"
+        items = list(self.sav.kur())
+        for item in items:
+            stock = self.tex_id_topish(item.tex.id)
+            if stock is None or type(item.son) is not int or not 0 < item.son <= stock.miqdor:
+                return False, f"Mahsulot mavjud emas: {item.tex.nom}"
+        for item in items:
+            self.sot_qil(item.tex.id, mij_id, item.son, san)
+        return True, "Buyurtma qabul qilindi"
 
     def xar_kur(self, mij_id):
         """Mijoz xarid tarixini ko'rish"""
