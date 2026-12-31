@@ -264,6 +264,10 @@ def buyurtma(db):
         dokon_info = f"\n{tanlangan_dokon['nom']}\n{tanlangan_dokon['manzil']}\n{tanlangan_dokon['tel']}"
         yet_manzil = tanlangan_dokon['manzil']
 
+    if yet not in ("1", "2"):
+        print("Noto’g’ri tanlov!")
+        return
+
     print(f"\nYAKUNIY SUMMA: {yakuniy:,} so'm")
 
     tasdiqlash = input("\nBuyurtmani tasdiqlaysizmi? (1-ha, 0-yo'q): ")
@@ -273,12 +277,10 @@ def buyurtma(db):
 
     san = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    # Har bir mahsulotni sotish
-    for item in db.sav.kur():
-        muvaffaq, xabar = db.sot_qil(item.tex.id, m.id, item.son, san)
-        if not muvaffaq:
-            print(f"[XATO] {item.tex.nom}: {xabar}")
-            return
+    muvaffaq, xabar = db.savat_sot(m.id, san)
+    if not muvaffaq:
+        print(f"[XATO] {xabar}")
+        return
 
     if yet == "1":
         yet_text = f"Yetkazib berish\nManzil: {yet_manzil}"
