@@ -1,3 +1,5 @@
+from reports import summary
+
 def admin_menyu(db):
     while True:
         print("\n" + "=" * 60)
@@ -11,6 +13,7 @@ def admin_menyu(db):
         print("6. Sotuvlar hisoboti")
         print("7. Statistika")
         print("8. Ombor holati")
+        print("9. Savdo va ombor ko'rsatkichlari")
         print("0. Chiqish")
         print("=" * 60)
 
@@ -32,6 +35,13 @@ def admin_menyu(db):
             statistika(db)
         elif t == "8":
             ombor_holati(db)
+        elif t == "9":
+            report = summary(db)
+            print(f"Yalpi savdo: {report['gross_sales']:,} so'm")
+            print(f"Sotilgan birliklar: {report['units_sold']}")
+            print(f"Ombor qiymati: {report['inventory_value']:,} so'm")
+            for pid, name, stock in report["low_stock"]:
+                print(f"Kam qoldiq: #{pid} {name} — {stock}")
         elif t == "0":
             print("\n[OK] Admin paneldan chiqdingiz!")
             break
