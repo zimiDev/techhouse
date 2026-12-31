@@ -73,3 +73,11 @@ python main.py
 🎯 Purpose
 
 This project is built for educational purposes to practice Python fundamentals, object-oriented programming, and real-world store management logic in a console environment.
+
+## Regression tests
+
+```sh
+python -m unittest -v
+```
+
+Cart quantities must be positive integers and within current stock. Checkout validates all items before changing inventory, avoiding partial orders when an item becomes unavailable. This remains an in-memory educational simulator; its demo credentials and sample data are not suitable for production.
